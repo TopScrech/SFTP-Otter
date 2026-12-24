@@ -10,25 +10,25 @@ struct HostsView: View {
             if !workspace.hosts.isEmpty {
                 HStack {
                     Image(systemName: "magnifyingglass")
-
+                    
                     TextField("Search hosts", text: $workspace.hostSearch)
                         .textFieldStyle(.plain)
                 }
                 .padding()
                 .background(WorkspaceTheme.raised, in: .rect(cornerRadius: 12))
-
+                
                 Text("SAVED HOSTS")
                     .caption()
                     .foregroundStyle(WorkspaceTheme.muted)
                     .padding(.top)
             }
-
+            
             if workspace.hosts.isEmpty {
                 ContentUnavailableView {
                     Label("A home for your servers", systemImage: "server.rack")
                 } description: {
                     Text("Add a host to browse files and transfer them securely over SFTP")
-                        .foregroundStyle(.secondary)
+                        .secondary()
                 } actions: {
                     Button("Add your first host", systemImage: "plus") {
                         workspace.addHost()
@@ -39,19 +39,19 @@ struct HostsView: View {
             } else if workspace.filteredHosts.isEmpty {
                 ContentUnavailableView.search(text: workspace.hostSearch)
             } else {
-                #if os(macOS)
+#if os(macOS)
                 ScrollView {
                     HostGridView()
                 }
-                #else
+#else
                 HostGridView()
-                #endif
+#endif
             }
             
             if !workspace.hosts.isEmpty {
                 HStack {
                     Spacer()
-
+                    
                     Button("Add host", systemImage: "plus") {
                         workspace.addHost()
                     }
@@ -59,8 +59,8 @@ struct HostsView: View {
                 }
             }
         }
-        #if os(macOS)
+#if os(macOS)
         .frame(height: 420)
-        #endif
+#endif
     }
 }
