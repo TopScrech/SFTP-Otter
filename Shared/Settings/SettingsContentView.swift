@@ -44,6 +44,8 @@ struct SettingsContentView: View {
             SavedHostsSectionView()
             
             TrustedHostsSectionView()
+            
+            PrivacyPolicyButton()
         }
     }
 }
