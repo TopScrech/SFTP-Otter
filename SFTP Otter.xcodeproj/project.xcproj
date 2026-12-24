@@ -175,46 +175,6 @@
   ],
   "targets": [
     {
-      "name": "Package Update Tools",
-      "id": "75948651AD7D2A5B74F0EDC2",
-      "product": "Products/Package Update Tools.bundle",
-      "product-type": "bundle",
-      "dependencies": [
-        { "kind": "package", "package": "swift-update", "product-name": "swift-update" },
-      ],
-      "build-settings": {
-        "CODE_SIGNING_ALLOWED": "NO",
-        "GENERATE_INFOPLIST_FILE": "YES",
-        "MACOSX_DEPLOYMENT_TARGET": "13.0",
-        "PRODUCT_BUNDLE_IDENTIFIER": "dev.topscrech.PackageUpdateTools",
-        "PRODUCT_NAME": "Package Update Tools",
-        "SDKROOT": "macosx",
-        "SKIP_INSTALL": "YES",
-        "SUPPORTED_PLATFORMS": "macosx",
-      },
-    }, {
-      "name": "Check Package Updates",
-      "id": "02611E9866B7404F99FF209F",
-      "kind": "aggregate",
-      "dependencies": [
-        "Package Update Tools",
-      ],
-      "build-phases": [
-        {
-          "kind": "script",
-          "name": "Check Package Updates",
-          "run-on-every-build": true,
-          "shell": "/bin/sh",
-          "script": "\"$BUILT_PRODUCTS_DIR/swift-update\" --xcode --path \"$PROJECT_FILE_PATH\" || true",
-        },
-      ],
-      "build-settings": {
-        "ENABLE_USER_SCRIPT_SANDBOXING": "NO",
-        "SDKROOT": "macosx",
-        "SKIP_INSTALL": "YES",
-        "SUPPORTED_PLATFORMS": "macosx",
-      },
-    }, {
       "name": "macOS",
       "id": "000000000000000100000000",
       "product": "Products/macOS.app",
@@ -471,6 +431,46 @@
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
         "SWIFT_VERSION": "6.0",
       },
+    }, {
+      "name": "Package Update Tools",
+      "id": "75948651AD7D2A5B74F0EDC2",
+      "product": "Products/Package Update Tools.bundle",
+      "product-type": "bundle",
+      "dependencies": [
+        { "kind": "package", "package": "swift-update", "product-name": "swift-update" },
+      ],
+      "build-settings": {
+        "CODE_SIGNING_ALLOWED": "NO",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "MACOSX_DEPLOYMENT_TARGET": "13.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "dev.topscrech.PackageUpdateTools",
+        "PRODUCT_NAME": "Package Update Tools",
+        "SDKROOT": "macosx",
+        "SKIP_INSTALL": "YES",
+        "SUPPORTED_PLATFORMS": "macosx",
+      },
+    }, {
+      "name": "Check Package Updates",
+      "id": "02611E9866B7404F99FF209F",
+      "kind": "aggregate",
+      "dependencies": [
+        "Package Update Tools",
+      ],
+      "build-phases": [
+        {
+          "kind": "script",
+          "name": "Check Package Updates",
+          "run-on-every-build": true,
+          "shell": "/bin/sh",
+          "script": "\"$BUILT_PRODUCTS_DIR/swift-update\" --xcode --path \"$PROJECT_FILE_PATH\" || true",
+        },
+      ],
+      "build-settings": {
+        "ENABLE_USER_SCRIPT_SANDBOXING": "NO",
+        "SDKROOT": "macosx",
+        "SKIP_INSTALL": "YES",
+        "SUPPORTED_PLATFORMS": "macosx",
+      },
     },
   ],
   "build-settings": {
@@ -546,6 +546,6 @@
     "WATCHOS_DEPLOYMENT_TARGET": "27.0",
     "XROS_DEPLOYMENT_TARGET": "27.0",
   },
-  "last-upgrade": "27.2",
+  "last-upgrade": "27.3",
   "last-swift-update": "27.1",
 }
